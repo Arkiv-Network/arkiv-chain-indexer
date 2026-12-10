@@ -28,6 +28,6 @@
     "aws4fetch": "1.0.20",
     "commander": "^15.0.0",
     "openid-client": "^6.8.8",
-    "viem": "^2.38.2"
+    "viem": "^2.58.10"
   }
 }
