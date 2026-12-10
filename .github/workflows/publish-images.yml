@@ -96,13 +96,15 @@ jobs:
           push: true
           tags: ${{ steps.frontend-meta.outputs.tags }}
           labels: ${{ steps.frontend-meta.outputs.labels }}
+          build-args: |
+            BUILD_DATE=${{ env.BUILD_DATE }}
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
 
       - name: Build and push decoder image
         uses: docker/build-push-action@v6
         with:
-          # arkiv-transaction-decoder v0.2.2 (Bun), built from source and published under this
+          # arkiv-transaction-decoder v0.2.4 (Bun), built from source and published under this
           # repo's release tag beside app and frontend so a deployment pins all three at once.
           # Keep this ref in lockstep with the image docker-compose.yml pins, so what a deployment
           # runs is what this repo is tested against.
@@ -111,9 +113,13 @@ jobs:
           # as a native sidecar, TCP-probes 28884 and points DECODER_URL at it while passing no
           # PORT, so an image binding the decoder's standalone default of 3000 fails its startup
           # probe and crash-loops.
-          context: https://github.com/Arkiv-Network/arkiv-transaction-decoder.git#e56f6ad0e8538cdc02bf526989ecc2f9d805a069
+          #
+          # BUILD_DATE changes every run, so the decoder's `apk upgrade` layer is never served
+          # from the shared cache with an old package set.
+          context: https://github.com/Arkiv-Network/arkiv-transaction-decoder.git#3dbd4972b3133877890821a030ffba4cd33c246c
           build-args: |
             PORT=28884
+            BUILD_DATE=${{ env.BUILD_DATE }}
           push: true
           tags: ${{ steps.decoder-meta.outputs.tags }}
           labels: ${{ steps.decoder-meta.outputs.labels }}
