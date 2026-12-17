@@ -1,6 +1,6 @@
 {
   "name": "gas-price-tracker",
-  "version": "0.5.23-baseload-fee-bump",
+  "version": "0.5.27-baseload-fee-bump",
   "private": true,
   "type": "module",
   "scripts": {
@@ -28,6 +28,6 @@
     "aws4fetch": "1.0.20",
     "commander": "^15.0.0",
     "openid-client": "^6.8.8",
-    "viem": "^2.38.2"
+    "viem": "^2.58.10"
   }
 }
